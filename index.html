@@ -1413,22 +1413,60 @@
         }, { threshold: 0.6 }).observe(stats);
       }
 
-      // vídeo do Fync: toca com 25% do cartão na tela; pausa quando ele sai ou a aba some; com menos movimento, fica a capa
+      // vídeo do Fync: toca sozinho com 25% do cartão na tela e pausa quando ele sai ou a aba some.
+      // Roda também com "reduzir movimento" ligado (pedido do João: início sempre automático).
       var film = document.querySelector('.post--fync video');
-      if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      if ('IntersectionObserver' in window) {
+        var card = film.closest('.post');
         var onScreen = false;
-        var sync = function () {
-          if (!onScreen || document.hidden) return film.pause();
-          var p = film.play();
-          if (p) p.catch(function () {});
+        var moving = null; // imagem animada, só quando o navegador bloqueia o vídeo (iPhone com pouca energia)
+        film.muted = film.defaultMuted = true;
+
+        var useImage = function () {
+          if (moving) return;
+          moving = new Image(480, 440);
+          moving.className = 'post__art';
+          moving.alt = '';
+          moving.onload = function () {
+            if (!film.paused) { moving = null; return; }
+            film.after(moving);
+            sync();
+          };
+          moving.onerror = function () { moving = null; };
+          moving.src = '/assets/fync-lancamento.webp';
         };
+
+        var sync = function () {
+          var active = onScreen && !document.hidden;
+          if (moving && moving.isConnected) { moving.style.visibility = active ? '' : 'hidden'; return; }
+          if (!active) { film.pause(); return; }
+          if (!film.paused) return;
+          var p = film.play();
+          // AbortError é só a nossa própria pausa chegando antes de o vídeo começar
+          if (p) p.catch(function (err) { if (err.name !== 'AbortError') useImage(); });
+        };
+
         new IntersectionObserver(function (entries) {
           var e = entries[entries.length - 1];
           if (e.intersectionRatio >= 0.25) onScreen = true;
           else if (!e.isIntersecting) onScreen = false;
           sync();
-        }, { threshold: [0, 0.25] }).observe(film.closest('.post'));
+        }, { threshold: [0, 0.25] }).observe(card);
+
+        // começa a baixar um pouco antes de aparecer, para já entrar tocando
+        new IntersectionObserver(function (entries, near) {
+          if (!entries.some(function (e) { return e.isIntersecting; })) return;
+          near.disconnect();
+          film.preload = 'auto';
+        }, { rootMargin: '400px 0px' }).observe(card);
+
+        // novas chances de iniciar, se a primeira tentativa falhar
         document.addEventListener('visibilitychange', sync);
+        window.addEventListener('pageshow', sync);
+        film.addEventListener('canplay', sync);
+        ['touchend', 'click', 'keydown'].forEach(function (type) {
+          document.addEventListener(type, sync, { passive: true });
+        });
       }
 
       var more = document.querySelector('.more');
