@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
   <title>Admin — Link in Bio</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔒</text></svg>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -274,10 +275,8 @@
     </div>
 
     <div class="tabs" id="tabs">
-      <button class="tab active" data-page="index">Index</button>
-      <button class="tab" data-page="projetos">Projetos</button>
-      <button class="tab" data-page="prompts">Prompts</button>
-      <button class="tab" data-page="ferramentas">Ferramentas</button>
+      <!-- A home agora é escrita direto no index.html; só Ferramentas vem do banco. -->
+      <button class="tab active" data-page="ferramentas">Ferramentas</button>
     </div>
 
     <div class="cards-toolbar">
@@ -377,7 +376,7 @@
     const API_BASE_URL = 'https://bqbijrcdbhgbdznlqdlu.supabase.co/functions/v1';
     const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJxYmlqcmNkYmhnYmR6bmxxZGx1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzU0MzU1NzgsImV4cCI6MjA5MTAxMTU3OH0.WVn_DcR7RcBZiwITo_JJpqdyQ5iKeBKomn65nzqC3Yg';
 
-    let currentPage = 'index';
+    let currentPage = 'ferramentas';
     let cards = [];
 
     const _escMap = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };

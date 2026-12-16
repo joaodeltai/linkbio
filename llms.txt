@@ -1,0 +1,25 @@
+# João Quintana
+
+> Empreendedor à frente da DeltAI e outras ferramentas. Desenvolvendo processo comercial, IA para atendimento e software há mais de 4 anos. Fundador do Grupo deltAI (Estratégias Digitais Deltai LTDA), em Porto Alegre, RS.
+
+Esta página reúne os projetos e contatos de João Quintana.
+
+## O que a deltAI faz
+
+- [Grupo deltAI](https://grupodeltai.com.br/): CommTech focada em processo comercial e Inteligência Artificial para atendimentos. Atende empresas que já têm demanda, mas ainda não têm processo. Mais de 180 empresas atendidas. NPS médio dos clientes: 74.
+- [Atendimento com IA no WhatsApp](https://wa.me/5551991356100): agente de IA que responde na hora, 24 horas, 7 dias por semana. Qualifica o cliente, agenda, vende e chama um humano quando precisa.
+- Média dos clientes: +33% em conversão de leads, +27% em faturamento e atendimento 3x mais rápido.
+
+## Projetos
+
+- [Fync](https://fync.pro/): ferramenta de prospecção B2B com um agente de IA que prospecta sozinho. Em beta.
+- LangLead: atendimento automático com IA para negócios que vivem no WhatsApp. Demonstração com hora marcada.
+- Rotinus: app de rotina para casais. Em breve.
+- [Protocolo 3S](https://protocolo3s.pro/): minicurso com o protocolo para entregar sites com IA.
+
+## Contato
+
+- [WhatsApp](https://wa.me/5551991356100): +55 51 99135-6100
+- [Instagram](https://instagram.com/ojoaoquintana): @ojoaoquintana
+- [LinkedIn](https://www.linkedin.com/in/joaoquintana/)
+- [GitHub](https://github.com/joaodeltai)
