@@ -1,0 +1,6 @@
+{
+  "redirects": [
+    { "source": "/projetos.html", "destination": "/", "permanent": false },
+    { "source": "/prompts.html", "destination": "/", "permanent": false }
+  ]
+}

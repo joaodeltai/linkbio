@@ -2,185 +2,153 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Links & Ferramentas — João Quintana</title>
-  <meta name="description" content="Ferramentas que eu uso e recomendo.">
-  <meta property="og:title" content="Links & Ferramentas — João Quintana">
-  <meta property="og:description" content="Ferramentas que eu uso e recomendo.">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔗</text></svg>">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Ferramentas | João Quintana</title>
+  <meta name="description" content="As ferramentas que eu uso no dia a dia para construir com IA.">
+  <meta name="theme-color" content="#0A0A0A">
+  <meta property="og:title" content="Ferramentas | João Quintana">
+  <meta property="og:description" content="As ferramentas que eu uso no dia a dia para construir com IA.">
+  <meta property="og:image" content="https://links.grupodeltai.com.br/assets/og.jpg">
+  <meta name="robots" content="noindex">
+  <link rel="icon" type="image/png" href="assets/icone.png">
+  <link rel="apple-touch-icon" href="assets/icone.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://bqbijrcdbhgbdznlqdlu.supabase.co">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Titillium+Web:wght@400;600;700&display=swap">
   <style>
-    /* ========== RESET & BASE ========== */
-    *, *::before, *::after {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
+    :root {
+      --ink: #0A0A0A;
+      --surface: #151516;
+      --line: rgba(255, 255, 255, 0.1);
+      --bone: #F1EEE6;
+      --text: #F5F4F0;
+      --muted: #A5A39B;
+      --deltai: #39AFFF;
+      --sans: 'Titillium Web', system-ui, -apple-system, 'Segoe UI', sans-serif;
+      --serif: 'Instrument Serif', Georgia, 'Times New Roman', serif;
     }
 
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { -webkit-text-size-adjust: 100%; }
+
     body {
-      font-family: 'Inter', sans-serif;
-      background-color: #0a0a0a;
-      color: #ffffff;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
+      font-family: var(--sans);
+      font-size: 16px;
+      line-height: 1.5;
+      background: var(--ink);
+      color: var(--text);
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
     }
 
-    /* ========== CONTAINER ========== */
-    .container {
+    img, svg { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    :focus-visible { outline: 2px solid var(--deltai); outline-offset: 3px; border-radius: 6px; }
+
+    .col {
       width: 100%;
-      max-width: 420px;
-      padding: 40px 20px 32px;
+      max-width: 480px;
       margin: 0 auto;
+      padding: 20px 20px 36px;
     }
 
-    /* ========== ANIMAÇÕES ========== */
-    @keyframes fadeSlideUp {
-      from {
-        opacity: 0;
-        transform: translateY(20px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
+    /* ========== TOPO ========== */
+    .top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
     }
 
-    .animate-in {
-      opacity: 0;
-      animation: fadeSlideUp 0.5s ease-out forwards;
-    }
+    .top__logo { height: 30px; width: auto; margin-left: -4px; }
 
-    @media (prefers-reduced-motion: reduce) {
-      .animate-in {
-        animation: none;
-        opacity: 1;
-      }
-      .tool-card {
-        transition: none !important;
-      }
-    }
-
-    /* ========== HEADER ========== */
-    .page-header {
-      margin-bottom: 32px;
-    }
-
-    .back-link {
+    .back {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      color: #a1a1aa;
-      text-decoration: none;
-      font-size: 13px;
-      font-weight: 400;
-      margin-bottom: 24px;
-      transition: color 0.3s ease;
       min-height: 44px;
+      padding: 0 16px 0 12px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      font-size: 15px;
+      font-weight: 600;
+      transition: border-color .2s ease, background-color .2s ease;
     }
 
-    .back-link:hover {
-      color: #3b82f6;
-    }
+    .back:hover { border-color: rgba(255,255,255,.4); background: rgba(255,255,255,.06); }
+    .back svg { width: 16px; height: 16px; }
 
-    .back-link:focus-visible {
-      outline: 2px solid #3b82f6;
-      outline-offset: 2px;
-      border-radius: 4px;
-    }
+    .head { margin-top: 40px; }
 
-    .page-header h1 {
-      font-size: 24px;
+    .head__title {
+      font-size: clamp(40px, 11.5vw, 52px);
       font-weight: 700;
-      margin-bottom: 8px;
+      line-height: 0.98;
+      letter-spacing: -0.02em;
     }
 
-    .page-header .subtitle {
-      font-size: 14px;
-      color: #a1a1aa;
-      font-weight: 400;
+    .head__text {
+      margin-top: 14px;
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 26px;
+      line-height: 1.14;
+      color: var(--bone);
     }
 
-    /* ========== LISTA DE FERRAMENTAS ========== */
-    .tools-list {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      margin-bottom: 32px;
+    /* ========== LISTA ========== */
+    .tools {
+      margin-top: 30px;
+      border-top: 1px solid var(--line);
+      list-style: none;
     }
 
-    .tool-card {
-      display: flex;
+    .tool {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr auto;
       align-items: center;
       gap: 16px;
-      background: #111111;
-      border: 1px solid #1e1e1e;
-      border-radius: 12px;
-      padding: 20px;
-      text-decoration: none;
-      color: #ffffff;
-      transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
+      padding: 18px 0;
+      border-bottom: 1px solid var(--line);
     }
 
-    .tool-card:hover {
-      border-color: #3b82f6;
-      box-shadow: 0 0 12px rgba(59, 130, 246, 0.15);
-      transform: scale(1.02);
-    }
+    .tool__title { font-size: 20px; font-weight: 700; line-height: 1.2; letter-spacing: -0.005em; }
+    .tool__link::after { content: ""; position: absolute; inset: 0; }
+    .tool__desc { margin-top: 4px; font-size: 15px; line-height: 1.4; color: var(--muted); }
+    .tool__host { margin-top: 8px; font-size: 13.5px; font-weight: 600; color: #7FCBFF; }
 
-    .tool-card:focus-visible {
-      outline: 2px solid #3b82f6;
-      outline-offset: 2px;
-    }
-
-    .tool-card__icon {
-      width: 48px;
-      height: 48px;
-      min-width: 48px;
-      background: #1a1a2e;
+    .tool__go {
+      width: 40px;
+      height: 40px;
+      display: grid;
+      place-items: center;
       border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 22px;
+      border: 1px solid var(--line);
+      transition: background-color .2s ease, color .2s ease, border-color .2s ease;
     }
 
-    .tool-card__content {
-      flex: 1;
-      min-width: 0;
+    .tool__go svg { width: 16px; height: 16px; }
+    .tool:hover .tool__go { background: var(--deltai); border-color: var(--deltai); color: #06263B; }
+
+    .state { padding: 36px 0; color: var(--muted); }
+    .state a { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
+
+    /* ========== RODAPÉ ========== */
+    .footer {
+      margin-top: 56px;
+      font-size: 13px;
+      color: var(--muted);
     }
 
-    .tool-card__title {
-      font-size: 14px;
-      font-weight: 700;
-      margin-bottom: 6px;
+    @media (min-width: 720px) {
+      .col { padding: 32px 28px 48px; }
     }
 
-    .tool-card__desc {
-      font-size: 12px;
-      color: #a1a1aa;
-      line-height: 1.5;
-    }
-
-    /* ========== RESPONSIVIDADE ========== */
-    @media (min-width: 1024px) {
-      .container {
-        padding: 48px 24px 40px;
-      }
-    }
-
-    /* ========== FOOTER ========== */
-    footer {
-      text-align: center;
-      padding: 16px 20px 32px;
-      font-size: 11px;
-      color: #555;
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
     }
   </style>
   <!-- Meta Pixel Code -->
@@ -202,65 +170,95 @@
   <!-- End Meta Pixel Code -->
 </head>
 <body>
-  <div class="container">
-    <header class="page-header animate-in" style="animation-delay: 0.1s">
-      <a href="index.html" class="back-link" aria-label="Voltar para página principal">← Voltar</a>
-      <h1>Links & Ferramentas</h1>
-      <p class="subtitle">Ferramentas que eu uso e recomendo.</p>
+  <div class="col">
+    <header>
+      <div class="top">
+        <a href="index.html" aria-label="Página inicial"><img class="top__logo" src="assets/deltai-logo.png" width="400" height="120" alt="Grupo deltAI"></a>
+        <a class="back" href="index.html">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+          Voltar
+        </a>
+      </div>
+      <div class="head">
+        <h1 class="head__title">Ferramentas</h1>
+        <p class="head__text">O que eu uso no dia a dia para construir com IA.</p>
+      </div>
     </header>
 
     <main>
-      <div class="tools-list" id="cards-container"></div>
+      <ul class="tools" id="cards-container" aria-live="polite">
+        <li class="state">Carregando a lista.</li>
+      </ul>
     </main>
 
-    <script>
-      const API = 'https://bqbijrcdbhgbdznlqdlu.supabase.co/functions/v1';
-      const KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJxYmlqcmNkYmhnYmR6bmxxZGx1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzU0MzU1NzgsImV4cCI6MjA5MTAxMTU3OH0.WVn_DcR7RcBZiwITo_JJpqdyQ5iKeBKomn65nzqC3Yg';
-
-      const _escMap = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
-      function escapeHtml(str) {
-        if (!str) return '';
-        return String(str).replace(/[&<>"']/g, c => _escMap[c]);
-      }
-
-      function safeHref(url) {
-        const value = String(url || '').trim();
-        if (!value || value.startsWith('//')) return '#';
-        try {
-          const parsed = new URL(value, window.location.origin);
-          return ['http:', 'https:', 'mailto:', 'tel:'].includes(parsed.protocol) ? value : '#';
-        } catch {
-          return '#';
-        }
-      }
-
-      (async () => {
-        const container = document.getElementById('cards-container');
-        try {
-          const res = await fetch(`${API}/get-cards?page=ferramentas`, { headers: { 'Authorization': `Bearer ${KEY}` } });
-          if (!res.ok) { container.innerHTML = '<p style="color:#a1a1aa;font-size:13px;text-align:center;padding:40px 0;">Erro ao carregar ferramentas.</p>'; return; }
-          const cards = await res.json();
-          container.innerHTML = cards.map((c, i) => {
-            const href = safeHref(c.url);
-            return `
-            <a href="${escapeHtml(href)}" ${href !== '#' && c.link_type !== 'internal' ? 'target="_blank" rel="noopener noreferrer"' : ''} class="tool-card animate-in" style="animation-delay:${0.3 + i * 0.1}s">
-              <div class="tool-card__icon">${escapeHtml(c.icon) || '🔧'}</div>
-              <div class="tool-card__content">
-                <h2 class="tool-card__title">${escapeHtml(c.title)}</h2>
-                <p class="tool-card__desc">${escapeHtml(c.description)}</p>
-              </div>
-            </a>
-          `;
-          }).join('');
-        } catch {
-          container.innerHTML = '<p style="color:#a1a1aa;font-size:13px;text-align:center;padding:40px 0;">Erro ao carregar ferramentas.</p>';
-        }
-      })();
-    </script>
-
-    <footer>
-      <p>&copy; 2026 João Quintana. Feito com ☕ e código.</p>
+    <footer class="footer">
+      <p>&copy; 2026 João Quintana</p>
     </footer>
   </div>
+
+  <script>
+    const API = 'https://bqbijrcdbhgbdznlqdlu.supabase.co/functions/v1';
+    const KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJxYmlqcmNkYmhnYmR6bmxxZGx1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzU0MzU1NzgsImV4cCI6MjA5MTAxMTU3OH0.WVn_DcR7RcBZiwITo_JJpqdyQ5iKeBKomn65nzqC3Yg';
+
+    const _escMap = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
+    function escapeHtml(str) {
+      if (!str) return '';
+      return String(str).replace(/[&<>"']/g, c => _escMap[c]);
+    }
+
+    function safeHref(url) {
+      const value = String(url || '').trim();
+      if (!value || value.startsWith('//')) return '#';
+      try {
+        const parsed = new URL(value, window.location.origin);
+        return ['http:', 'https:', 'mailto:', 'tel:'].includes(parsed.protocol) ? value : '#';
+      } catch {
+        return '#';
+      }
+    }
+
+    // Mostra de onde é o link (github.com, startups.rip) no lugar do ícone.
+    function hostOf(url) {
+      try {
+        const parsed = new URL(url, window.location.origin);
+        if (parsed.origin === window.location.origin) return '';
+        return parsed.hostname.replace(/^www\./, '');
+      } catch {
+        return '';
+      }
+    }
+
+    const ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>';
+    const LOAD_ERROR = '<li class="state">Não deu para carregar a lista. <a href="ferramentas.html">Tentar de novo</a></li>';
+
+    (async () => {
+      const container = document.getElementById('cards-container');
+      try {
+        const res = await fetch(`${API}/get-cards?page=ferramentas`, { headers: { 'Authorization': `Bearer ${KEY}` } });
+        if (!res.ok) { container.innerHTML = LOAD_ERROR; return; }
+        const cards = await res.json();
+        if (!Array.isArray(cards) || cards.length === 0) {
+          container.innerHTML = '<li class="state">Ainda não tem ferramenta por aqui.</li>';
+          return;
+        }
+        container.innerHTML = cards.map(c => {
+          const href = safeHref(c.url);
+          const external = href !== '#' && c.link_type !== 'internal';
+          const host = external ? hostOf(href) : '';
+          return `
+            <li class="tool">
+              <div>
+                <h2 class="tool__title"><a class="tool__link" href="${escapeHtml(href)}" ${external ? 'target="_blank" rel="noopener noreferrer"' : ''}>${escapeHtml(c.title)}</a></h2>
+                ${c.description ? `<p class="tool__desc">${escapeHtml(c.description)}</p>` : ''}
+                ${host ? `<p class="tool__host">${escapeHtml(host)}</p>` : ''}
+              </div>
+              <span class="tool__go">${ARROW}</span>
+            </li>`;
+        }).join('');
+      } catch {
+        container.innerHTML = LOAD_ERROR;
+      }
+    })();
+  </script>
 </body>
 </html>
