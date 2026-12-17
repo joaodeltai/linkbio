@@ -228,8 +228,6 @@
       --client-logo: none;
       --grip: rgba(25, 22, 19, 0.26);
       --sheet-edge: rgba(255, 255, 255, 0.7);
-      --field: rgba(25, 22, 19, 0.5);
-      --error: #A3271C;
       --blue: #39AFFF;
       --cobalt: #2145DD;
       --cobalt-deep: #11206F;
@@ -254,8 +252,6 @@
       --client-logo: brightness(0) invert(1);
       --grip: rgba(245, 238, 226, 0.42);
       --sheet-edge: rgba(245, 238, 226, 0.2);
-      --field: rgba(245, 238, 226, 0.45);
-      --error: #FF9C8F;
     }
 
     *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
@@ -899,8 +895,20 @@
     .skills ul { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 9px; }
     .skills li { padding: 6px 13px 7px; border-radius: 999px; box-shadow: inset 0 0 0 1.5px var(--line); font-size: 14.5px; font-weight: 600; line-height: 1.3; }
 
-    /* ========== COMUNIDADE: formulário solto na página, sem cartão ========== */
-    .join { margin-top: 56px; }
+    /* ========== COMUNIDADE: bloco lilás, igual nos dois modos ========== */
+    .join {
+      --ink: var(--night);
+      --page: var(--paper);
+      --muted: rgba(25, 22, 19, 0.8);
+      --error: #8C1A10;
+      color-scheme: light;
+      margin-top: 44px;
+      padding: 32px 20px 24px;
+      border-radius: var(--radius);
+      background: var(--lilac);
+      color: var(--ink);
+    }
+    .join .head, .join .lead, .join__legal, .join__ok h3 { text-align: center; }
     .join .head { margin-top: 0; }
     .join form { display: grid; gap: 16px; margin-top: 24px; }
     .join label { display: block; margin-bottom: 7px; font-size: 15px; font-weight: 600; }
@@ -909,8 +917,8 @@
       height: 56px;
       border: 0;
       border-radius: 18px;
-      background: none;
-      box-shadow: inset 0 0 0 1.5px var(--field);
+      background: var(--paper);
+      box-shadow: inset 0 0 0 1.5px rgba(25, 22, 19, 0.55);
       color: inherit;
       font: 500 17px var(--sans);
     }
