@@ -298,8 +298,10 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: 64% 30%;
+      object-position: 50% 20%;
     }
+    /* só aparece quando está tocando: antes disso o iPhone mostraria um botão de play */
+    .js .hero__film:not(.is-on) { opacity: 0; }
 
     .hero::after {
       content: "";
@@ -963,7 +965,7 @@
       .skills h3 { padding-top: 6px; }
       .skills ul { margin-top: 0; }
       .hero { height: min(72vh, 760px); min-height: 440px; }
-      .hero__media { object-position: 50% 28%; }
+      .hero__media { object-position: 50% 8%; }
       .hero__in { padding: 24px 40px; }
       .sheet { --lip: 40px; padding-top: 14px; }
       .hero__logo { height: 38px; }
@@ -1082,9 +1084,16 @@
 
   <!-- TOPO -->
   <header class="hero" data-b="topo">
-    <!-- Lugar do vídeo horizontal: trocar esta imagem por
-         <video class="hero__media" autoplay muted loop playsinline poster="/assets/hero-1920.webp"> -->
-    <img class="hero__media" src="/assets/hero-960.webp" srcset="/assets/hero-960.webp 960w, /assets/hero-1920.webp 1920w" sizes="(min-width: 720px) 100vw, 210vw" width="1920" height="1080" alt="João Quintana sentado em um escritório, de camisa clara" data-en-alt="João Quintana sitting in an office, wearing a light shirt" fetchpriority="high">
+    <!-- a foto é o primeiro quadro do vídeo: aparece na hora e o vídeo entra por cima.
+         Em pé (celular) vai um recorte próprio, que acompanha o João em cada cena. -->
+    <picture>
+      <source media="(orientation: portrait)" srcset="/assets/topo-celular.webp" width="720" height="756">
+      <img class="hero__media" src="/assets/topo.webp" width="1606" height="904" alt="João Quintana trabalhando à noite, de frente para o computador" data-en-alt="João Quintana working at his computer at night" fetchpriority="high">
+    </picture>
+    <video class="hero__media hero__film" autoplay muted loop playsinline disablepictureinpicture preload="auto" aria-hidden="true" tabindex="-1">
+      <source media="(orientation: portrait)" src="/assets/topo-celular.mp4" type="video/mp4">
+      <source src="/assets/topo.mp4" type="video/mp4">
+    </video>
     <div class="hero__in">
       <div class="hero__bar">
         <img class="hero__logo" src="/assets/deltai-logo.png" width="400" height="120" alt="Grupo deltAI" data-en-alt="deltAI Group">
@@ -1498,6 +1507,43 @@
           });
         }, { threshold: 0.6 }).observe(stats);
       }
+
+      // vídeo do topo: toca sozinho, em repetição, e pausa quando a folha cobre tudo ou a aba some
+      (function () {
+        var film = document.querySelector('.hero__film');
+        var covered = false, moving = null;
+        film.muted = film.defaultMuted = true;
+        film.addEventListener('timeupdate', function on() {
+          film.removeEventListener('timeupdate', on);
+          film.classList.add('is-on');
+        });
+        // iPhone com pouca energia bloqueia o vídeo: entra uma imagem animada com as mesmas cenas
+        var useImage = function () {
+          if (moving || !matchMedia('(orientation: portrait)').matches) return;
+          moving = new Image(400, 420);
+          moving.className = 'hero__media';
+          moving.alt = '';
+          moving.onload = function () { if (film.paused) film.replaceWith(moving); else moving = null; };
+          moving.onerror = function () { moving = null; };
+          moving.src = '/assets/topo-celular-animado.webp';
+        };
+        var sync = function () {
+          if (!film.isConnected) { moving.style.visibility = covered ? 'hidden' : ''; return; }
+          if (covered || document.hidden) { film.pause(); return; }
+          if (!film.paused) return;
+          var p = film.play();
+          if (p) p.catch(function (err) { if (err.name === 'NotAllowedError') useImage(); });
+        };
+        if ('IntersectionObserver' in window) new IntersectionObserver(function (entries) {
+          var e = entries[entries.length - 1];
+          covered = !e.isIntersecting && e.boundingClientRect.top < 0;
+          sync();
+        }).observe(document.querySelector('.intro'));
+        else sync();
+        document.addEventListener('visibilitychange', sync);
+        window.addEventListener('pageshow', sync);
+        ['touchend', 'click', 'keydown'].forEach(function (type) { document.addEventListener(type, sync, { passive: true }); });
+      })();
 
       // vídeo do Fync: toca sozinho com 25% do cartão na tela e pausa quando ele sai ou a aba some.
       // Roda também com "reduzir movimento" ligado (pedido do João: início sempre automático).
