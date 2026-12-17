@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Privacidade | João Quintana</title>
+  <meta name="description" content="O que esta página mede, o que ela não guarda e como não ser contado.">
+  <meta name="robots" content="noindex">
+  <link rel="icon" type="image/png" href="/assets/icone.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@500..700&family=Funnel+Sans:wght@400..700&display=swap">
+  <script>
+    (function () {
+      var t = null, l = null, r = document.documentElement;
+      try { t = localStorage.getItem('linkbio_theme'); l = localStorage.getItem('linkbio_lang'); } catch (e) {}
+      r.dataset.theme = t === 'light' || t === 'dark' ? t : matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      if (l === 'en') { r.lang = 'en'; document.title = 'Privacy | João Quintana'; }
+    })();
+  </script>
+  <style>
+    :root { color-scheme: light; --page: #EEE7DB; --card: #FBF8F1; --ink: #191613; --muted: #675E53; --line: rgba(25, 22, 19, 0.13); }
+    :root[data-theme="dark"] { color-scheme: dark; --page: #191613; --card: #26211C; --ink: #F5EEE2; --muted: #B8AC9C; --line: rgba(245, 238, 226, 0.14); }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font: 17px/1.6 'Funnel Sans', system-ui, sans-serif; background: var(--page); color: var(--ink); -webkit-font-smoothing: antialiased; -webkit-text-size-adjust: 100%; }
+    main { max-width: 620px; margin: 0 auto; padding: 28px 20px 64px; }
+    :lang(pt-BR) > body [lang="en"], :lang(en) > body [lang="pt-BR"] { display: none; }
+    h1, h2 { font-family: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif; font-weight: 600; letter-spacing: -0.025em; line-height: 1.15; }
+    h1 { font-size: 38px; margin: 26px 0 14px; }
+    h2 { font-size: 22px; margin: 34px 0 8px; }
+    p + p, ul + p { margin-top: 12px; }
+    ul { padding-left: 20px; }
+    li { margin-top: 6px; }
+    a { color: inherit; text-underline-offset: 3px; }
+    .volta { display: inline-block; padding: 10px 0; color: var(--muted); }
+    button { margin-top: 14px; min-height: 48px; padding: 0 22px; border: 0; border-radius: 999px; background: var(--ink); color: var(--page); font: 600 16px 'Funnel Sans', system-ui, sans-serif; cursor: pointer; }
+    :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+    .estado { margin-top: 12px; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <main lang="pt-BR">
+    <a class="volta" href="/">Voltar para a página</a>
+    <h1>Privacidade</h1>
+    <p>Esta página conta visitas e toques para eu saber o que interessa a quem chega aqui. A contagem é anônima: ela não diz quem tu é.</p>
+
+    <h2>O que eu meço</h2>
+    <ul>
+      <li>De onde a visita veio, como Instagram ou Google, e por qual vídeo, quando o link tem essa marca.</li>
+      <li>Tipo de aparelho, navegador, idioma e tamanho da tela.</li>
+      <li>Quanto tempo a página ficou aberta, até onde ela rolou e onde houve toque.</li>
+    </ul>
+
+    <h2>O que eu não guardo nessa contagem</h2>
+    <p>Nome, telefone, e-mail, endereço IP ou localização. Ela não usa cookie e não liga uma visita à outra. Os dados ficam no meu próprio banco e servem só para melhorar a página, com base no legítimo interesse previsto na LGPD.</p>
+
+    <h2>Pixel da Meta</h2>
+    <p>A página também usa o Pixel da Meta, que avisa a Meta da tua visita e pode usar cookies para medir e mostrar anúncios. Esse uso segue a <a href="https://www.facebook.com/privacy/policy/" target="_blank" rel="noopener noreferrer">política de privacidade da Meta</a>.</p>
+
+    <h2>Não quer ser contado?</h2>
+    <p>O botão desliga a contagem desta página e o Pixel neste navegador. A escolha fica salva só no teu aparelho.</p>
+    <button type="button" class="fora"></button>
+    <p class="estado" role="status"></p>
+
+    <h2>Quem responde por isso</h2>
+    <p>Estratégias Digitais Deltai LTDA, Porto Alegre (RS). Para perguntar, corrigir ou apagar algum dado teu, <a href="https://wa.me/5551991356100" target="_blank" rel="noopener noreferrer">chama no WhatsApp</a>.</p>
+  </main>
+
+  <main lang="en">
+    <a class="volta" href="/">Back to the page</a>
+    <h1>Privacy</h1>
+    <p>This page counts visits and taps so I know what people care about when they get here. The count is anonymous: it doesn't say who you are.</p>
+
+    <h2>What I measure</h2>
+    <ul>
+      <li>Where the visit came from, such as Instagram or Google, and from which video, when the link carries that mark.</li>
+      <li>Device type, browser, language and screen size.</li>
+      <li>How long the page stayed open, how far it was scrolled and where it was tapped.</li>
+    </ul>
+
+    <h2>What this count doesn't keep</h2>
+    <p>Name, phone, email, IP address or location. It uses no cookies and doesn't link one visit to another. The data stays in my own database and is only used to improve the page, based on legitimate interest under the Brazilian data protection law (LGPD).</p>
+
+    <h2>Meta Pixel</h2>
+    <p>The page also uses the Meta Pixel, which tells Meta about your visit and may use cookies to measure and show ads. That use follows <a href="https://www.facebook.com/privacy/policy/" target="_blank" rel="noopener noreferrer">Meta's privacy policy</a>.</p>
+
+    <h2>Don't want to be counted?</h2>
+    <p>The button turns off this page's count and the Pixel in this browser. Your choice is saved only on your device.</p>
+    <button type="button" class="fora"></button>
+    <p class="estado" role="status"></p>
+
+    <h2>Who is responsible</h2>
+    <p>Estratégias Digitais Deltai LTDA, Porto Alegre, Brazil. To ask about, correct or delete any of your data, <a href="https://wa.me/5551991356100" target="_blank" rel="noopener noreferrer">message us on WhatsApp</a>.</p>
+  </main>
+
+  <script>
+    (function () {
+      var textos = {
+        'pt-BR': ['Não contar minhas visitas', 'Voltar a contar minhas visitas', 'Tuas visitas não são contadas neste navegador.', 'Este navegador bloqueou a escolha. Tenta fora do modo privado.'],
+        en: ["Don't count my visits", 'Count my visits again', "Your visits aren't counted in this browser.", 'This browser blocked the choice. Try outside private mode.']
+      }[document.documentElement.lang];
+      function fora() { try { return !!localStorage.getItem('linkbio_fora'); } catch (e) { return false; } }
+      function mostrar(aviso) {
+        document.querySelectorAll('.fora').forEach(function (b) { b.textContent = textos[fora() ? 1 : 0]; });
+        document.querySelectorAll('.estado').forEach(function (p) { p.textContent = aviso || (fora() ? textos[2] : ''); });
+      }
+      document.querySelectorAll('.fora').forEach(function (b) {
+        b.addEventListener('click', function () {
+          try {
+            if (fora()) localStorage.removeItem('linkbio_fora'); else localStorage.setItem('linkbio_fora', '1');
+            mostrar();
+          } catch (e) { mostrar(textos[3]); }
+        });
+      });
+      mostrar();
+    })();
+  </script>
+</body>
+</html>

@@ -905,6 +905,8 @@
       color: var(--muted);
     }
 
+    .foot__priv { display: inline-block; padding: 12px 14px; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--line); }
+    .foot__priv:hover { color: var(--ink); text-decoration-color: currentColor; }
     .foot img { height: 30px; width: auto; margin: 0 auto 10px; filter: var(--foot-logo); }
 
     /* ========== TELAS MAIORES ========== */
@@ -1031,7 +1033,7 @@
   </svg>
 
   <!-- TOPO -->
-  <header class="hero">
+  <header class="hero" data-b="topo">
     <!-- Lugar do vídeo horizontal: trocar esta imagem por
          <video class="hero__media" autoplay muted loop playsinline poster="/assets/hero-1920.webp"> -->
     <img class="hero__media" src="/assets/hero-960.webp" srcset="/assets/hero-960.webp 960w, /assets/hero-1920.webp 1920w" sizes="(min-width: 720px) 100vw, 210vw" width="1920" height="1080" alt="João Quintana sentado em um escritório, de camisa clara" data-en-alt="João Quintana sitting in an office, wearing a light shirt" fetchpriority="high">
@@ -1040,19 +1042,19 @@
         <img class="hero__logo" src="/assets/deltai-logo.png" width="400" height="120" alt="Grupo deltAI" data-en-alt="deltAI Group">
         <div class="hero__acts">
         <div class="prefs">
-          <button type="button" id="btn-lang" aria-label="Switch to English" lang="en">
+          <button type="button" id="btn-lang" data-c="idioma" aria-label="Switch to English" lang="en">
             <svg class="flag flag--us" aria-hidden="true"><use href="#i-us"/></svg>
             <svg class="flag flag--br" aria-hidden="true"><use href="#i-br"/></svg>
           </button>
-          <button type="button" id="btn-theme" aria-label="Ativar modo escuro">
+          <button type="button" id="btn-theme" data-c="tema" aria-label="Ativar modo escuro">
             <svg class="ico-moon" aria-hidden="true"><use href="#i-moon"/></svg>
             <svg class="ico-sun" aria-hidden="true"><use href="#i-sun"/></svg>
           </button>
         </div>
         <nav class="nets" aria-label="Redes sociais" data-en-label="Social media">
-          <a href="https://instagram.com/ojoaoquintana" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg aria-hidden="true"><use href="#i-instagram"/></svg></a>
-          <a href="https://www.linkedin.com/in/joaoquintana/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg aria-hidden="true"><use href="#i-linkedin"/></svg></a>
-          <a href="https://github.com/joaodeltai" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><svg aria-hidden="true"><use href="#i-github"/></svg></a>
+          <a href="https://instagram.com/ojoaoquintana" data-c="instagram" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg aria-hidden="true"><use href="#i-instagram"/></svg></a>
+          <a href="https://www.linkedin.com/in/joaoquintana/" data-c="linkedin" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg aria-hidden="true"><use href="#i-linkedin"/></svg></a>
+          <a href="https://github.com/joaodeltai" data-c="github" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><svg aria-hidden="true"><use href="#i-github"/></svg></a>
         </nav>
         </div>
       </div>
@@ -1061,27 +1063,27 @@
 
   <div class="sheet">
   <main class="col">
-    <div class="intro">
+    <div class="intro" data-b="intro">
       <h1 class="intro__name" data-en="Hi, I'm João&nbsp;Quintana.">Olá, eu sou o João&nbsp;Quintana.</h1>
       <p class="intro__role" data-en="Entrepreneur behind DeltAI and other tools. Building sales processes, AI for customer service and software for over 4 years.">Empreendedor à frente da DeltAI e outras ferramentas. Desenvolvendo processo comercial, IA para atendimento e software há mais de 4 anos.</p>
     </div>
 
     <!-- ATALHOS: mesma ordem em que as partes aparecem; a IA no WhatsApp vem antes delas -->
-    <nav class="jump" aria-label="Partes da página" data-en-label="Page sections">
-      <a href="#projetos" data-en="Projects">Projetos</a>
-      <a href="#ferramentas" data-en="Tools">Ferramentas</a>
-      <a href="#sobre-mim" data-en="About me">Sobre mim</a>
+    <nav class="jump" data-b="atalhos" aria-label="Partes da página" data-en-label="Page sections">
+      <a href="#projetos" data-c="ir-projetos" data-en="Projects">Projetos</a>
+      <a href="#ferramentas" data-c="ir-ferramentas" data-en="Tools">Ferramentas</a>
+      <a href="#sobre-mim" data-c="ir-sobre-mim" data-en="About me">Sobre mim</a>
     </nav>
 
     <!-- IA NO WHATSAPP: o botão promete falar com a IA, então este número precisa ter a IA respondendo -->
-    <h2 class="head display" id="t-ia" data-en="Serving customers on WhatsApp? How long do they wait?">Atende pelo WhatsApp? Quanto tempo teu cliente espera?</h2>
-    <p class="lead" data-en="A smart AI agent on WhatsApp that replies instantly, qualifies the customer, books, sells and/or hands your team only the ones ready to buy.">Agente de IA inteligente no WhatsApp que responde na hora, qualifica o cliente, agenda, vende e/ou passa pro teu time só quem está pronto para comprar.</p>
+    <h2 class="head display" id="t-ia" data-b="ia" data-en="Serving customers on WhatsApp? How long do they wait?">Atende pelo WhatsApp? Quanto tempo teu cliente espera?</h2>
+    <p class="lead" data-b="ia" data-en="A smart AI agent on WhatsApp that replies instantly, qualifies the customer, books, sells and/or hands your team only the ones ready to buy.">Agente de IA inteligente no WhatsApp que responde na hora, qualifica o cliente, agenda, vende e/ou passa pro teu time só quem está pronto para comprar.</p>
 
-    <section class="coupon" id="ia-whatsapp" aria-labelledby="t-ia">
+    <section class="coupon" data-b="ia" id="ia-whatsapp" aria-labelledby="t-ia">
       <div class="coupon__main">
         <h3 class="coupon__big display"><span data-en="AI customer service">Atendimento com</span> <span class="coupon__zap"><span data-en="on">IA no</span> <svg aria-hidden="true"><use href="#i-whatsapp"/></svg><span class="sr">WhatsApp</span></span></h3>
         <p class="coupon__note" data-en="Replies instantly, 24 hours a day, 7 days a week. Qualifies, books, sells and calls in a human when needed.">Responde na hora, 24 horas, 7 dias por semana. Qualifica, agenda, vende e chama um humano quando precisa.</p>
-        <a class="go" href="https://deltai.langlead.pro/w/bio" target="_blank" rel="noopener noreferrer"><span data-en="Try the AI on WhatsApp">Testar a IA no WhatsApp</span> <span class="round"><svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
+        <a class="go" data-c="ia-testar" href="https://deltai.langlead.pro/w/bio" target="_blank" rel="noopener noreferrer"><span data-en="Try the AI on WhatsApp">Testar a IA no WhatsApp</span> <span class="round"><svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
         <p class="coupon__hint" data-en="Try it yourself now, on the channel Brazilians use most to buy today: WhatsApp">Teste você mesmo agora no canal que os brasileiros mais usam para comprar hoje: o WhatsApp</p>
       </div>
       <div class="coupon__cut" aria-hidden="true"></div>
@@ -1096,7 +1098,7 @@
     <!-- CLIENTES: barra de logos que corre para o lado. A segunda lista é cópia da primeira, para o giro não ter emenda;
          cliente novo entra nas duas. Logo em uma cor só, fundo transparente, em /assets/clientes;
          a altura de cada uma é ajustada no olho, para nenhuma pesar mais que as outras -->
-    <section class="clients" aria-labelledby="t-clientes">
+    <section class="clients" data-b="clientes" aria-labelledby="t-clientes">
       <p class="clients__cap" id="t-clientes" data-en="Some of our clients">Alguns de nossos clientes</p>
       <div class="clients__view">
         <div class="clients__track">
@@ -1140,7 +1142,7 @@
     <h2 class="head display" id="projetos" data-en="Projects">Projetos</h2>
 
     <div class="rail" role="region" aria-label="Projetos, lista que rola para o lado" data-en-label="Projects, list that scrolls sideways" tabindex="0">
-      <a class="post post--fync" href="https://fync.pro/?utm_source=instagram&utm_medium=bio&utm_campaign=linkbio&utm_content=v3" target="_blank" rel="noopener">
+      <a class="post post--fync" data-b="fync" data-c="fync" href="https://fync.pro/?utm_source=instagram&utm_medium=bio&utm_campaign=linkbio&utm_content=v3" target="_blank" rel="noopener">
         <span class="post__top">
           <svg class="post__logo" viewBox="0 0 1413 390" role="img" aria-label="Fync"><path d="M1223.5 388.5C1139.3 379.9 1073.1 323.2 1056 245C1049.7 215.7 1049.7 179.4 1056.1 151.4C1072.9 77.7 1128.5 21.9 1201.1 5.6C1241.2 -3.4 1280.8 -1.8 1315.8 10.1C1354.1 23.1 1381.7 43.9 1404 76.6C1410.9 86.7 1411.2 88.3 1406.8 90.6C1405 91.5 1395 97.6 1384.5 104C1367.4 114.6 1340.2 130.7 1334.2 133.9C1332.1 135 1331.5 134.8 1327.7 130.3C1301.8 100.2 1276.6 87 1245.5 87C1228.1 87 1208.8 92.8 1194.4 102.3C1137.9 139.5 1130.1 216.8 1177.8 265.4C1211.9 300.1 1263 305.2 1301.5 277.6C1311.8 270.2 1321.9 260.2 1327.7 251.8L1332.3 245L1335.7 247C1337.5 248 1350.4 255.3 1364.2 263.1C1407.7 287.5 1413 290.8 1412.3 292.8C1411.9 293.7 1409.1 298.6 1406.1 303.7C1370.1 363 1298.7 396.1 1223.5 388.5ZM961.5 378.5C939.6 374 925.1 362.5 896.9 327.6C879.9 306.4 878.2 304.3 849 268.9C836.5 253.8 822.4 236.6 817.5 230.5C812.6 224.4 807 217.5 805 215C799.5 208.3 754.1 151.2 750 145.9C718.3 104.8 712.3 98.2 700.9 91.5C663.3 69.5 622 77.7 593.8 112.8C588.8 118.9 564 150.6 558 158.5C551 167.7 545.3 174.9 542.6 178.1C540.9 180.1 535.2 187.2 530 193.9C524.8 200.7 517.8 209.6 514.5 213.9C498.6 234 494.3 241.4 492.2 252.5C491.3 257.3 490 327.1 490 372.7L490 377L435 377L380 377L380 313C380 242.9 380.1 244.3 374 235.5C372.5 233.3 363.4 223.2 353.9 213C344.3 202.8 332 189.5 326.5 183.5C298.4 152.9 277.7 130.9 273.5 127.3L268.8 123.3L274.7 122.2C286.9 119.7 302.8 118.8 320.5 119.3C347.7 120.2 361.4 122.8 391.1 132.5C419.2 141.8 431.3 142.5 445 135.9C457.2 129.9 466.1 119.7 513.1 57.5C538.2 24.3 546.5 15.4 556.9 10.2L564.4 6.5L607.4 6C701.9 4.9 746.9 5.3 753 7.3C770.1 13 776.1 19.2 833.5 90C846.6 106.2 864.9 128.7 874 140C889.5 159.2 906.2 179.9 922.4 199.9C940 221.8 941.4 223.3 942.1 221.3C942.5 220.3 942.9 171.9 942.9 113.8L943 8L991 8L1039 8L1039 164.2C1039 334 1039.1 329.9 1033.5 342.6C1021.5 369.7 991.5 384.7 961.5 378.5ZM656.7 374.4C655.4 373.1 655.9 108.2 657.1 107.4C659.1 106.2 677.2 106.6 683 107.9C686 108.6 692.8 111.2 698 113.7C719.2 123.9 743.7 155.7 749.9 181C752.2 190.3 752.5 206.7 752 289.5L751.5 374.5L704.4 374.8C678.6 374.9 657.1 374.7 656.7 374.4ZM2.8 371.2C0.2 370.7 0.2 368.1 0.4 234.5C0.7 94.9 0.6 98 6.5 80.5C11.9 64.2 19.2 52.8 32.9 38.7C51.2 19.9 70.4 10.2 96.5 6.5C113.9 4.1 271.8 4.7 282 7.3C313.3 15 329.6 27.7 359 67.5C370.9 83.6 387.5 103.4 393 108C399.3 113.2 398.9 113.8 391.5 110.5C381.8 106.3 362.3 100.4 347.5 97.4L333.5 94.5L231 94.5C116.9 94.5 125.4 94 115.2 101.3C103.8 109.5 100.8 117.7 101.2 140.1L101.5 156.5L188.3 156.8L275.1 157L274.8 185.8L274.5 214.5L271.6 220.3C266.8 230 256.9 238.5 247.2 241.3C244.9 242 220.2 242.6 181 243C112.6 243.6 114.5 243.4 107.8 249.7C102.1 255.2 102 256.2 102 315.3C102 356.8 101.7 369 100.8 369.8C99.6 370.7 7.2 372.1 2.8 371.2Z"/></svg>
           <span class="post__side" lang="en">Find your<br>next customer</span>
@@ -1151,7 +1153,7 @@
         <span class="post__meta"><span class="tag" data-en="In beta">Em beta</span><span class="round"><svg aria-hidden="true"><use href="#i-arrow"/></svg></span></span>
       </a>
 
-      <a class="post post--lang" href="https://wa.me/5551991356100?text=Oi%2C%20Jo%C3%A3o.%20Quero%20agendar%20uma%20demo%20do%20LangLead.%20Vim%20pela%20p%C3%A1gina%20de%20links." data-en-href="https://wa.me/5551991356100?text=Hi%2C%20Jo%C3%A3o.%20I%20want%20to%20book%20a%20LangLead%20demo.%20I%20came%20from%20your%20links%20page." target="_blank" rel="noopener noreferrer">
+      <a class="post post--lang" data-b="langlead" data-c="langlead" href="https://wa.me/5551991356100?text=Oi%2C%20Jo%C3%A3o.%20Quero%20agendar%20uma%20demo%20do%20LangLead.%20Vim%20pela%20p%C3%A1gina%20de%20links." data-en-href="https://wa.me/5551991356100?text=Hi%2C%20Jo%C3%A3o.%20I%20want%20to%20book%20a%20LangLead%20demo.%20I%20came%20from%20your%20links%20page." target="_blank" rel="noopener noreferrer">
         <span class="post__top"><img src="/assets/langlead-simbolo.png" width="144" height="160" alt="" loading="lazy">LangLead</span>
         <span class="chat" aria-hidden="true">
           <span data-en="Hi, any openings tomorrow?">Oi, tem horário amanhã?</span>
@@ -1164,7 +1166,7 @@
       </a>
 
       <!-- em breve: sem link até abrir ao público. Os números e itens são exemplo -->
-      <div class="post post--roti">
+      <div class="post post--roti" data-b="rotinus">
         <span class="post__top"><img src="/assets/rotinus-icone.png" width="96" height="96" alt="" loading="lazy">Rotinus</span>
         <span class="duo" aria-hidden="true">
           <span class="duo__pair">
@@ -1182,7 +1184,7 @@
         <span class="post__meta"><span class="tag" data-en="Coming soon">Em breve</span></span>
       </div>
 
-      <a class="post post--p3s" href="https://protocolo3s.pro/?utm_source=instagram&utm_medium=bio&utm_campaign=linkbio&utm_content=v3" target="_blank" rel="noopener">
+      <a class="post post--p3s" data-b="p3s" data-c="p3s" href="https://protocolo3s.pro/?utm_source=instagram&utm_medium=bio&utm_campaign=linkbio&utm_content=v3" target="_blank" rel="noopener">
         <span class="post__top"><img src="/assets/p3s-logo.webp" width="144" height="144" alt="" loading="lazy">Protocolo 3S</span>
         <img class="post__art" src="/assets/p3s-capa-720.webp" width="720" height="1280" alt="" loading="lazy">
         <h3 class="post__title display" data-en="The protocol for delivering websites with AI.">O protocolo pra entregar sites com IA.</h3>
@@ -1192,10 +1194,10 @@
 
     <!-- SITE DELTAI: o bloco inteiro abre o site (o link do botão cobre tudo).
          As duas linhas de benefícios correm para lados opostos; a cópia que fecha o giro é feita no JavaScript -->
-    <section class="delt" aria-labelledby="t-site">
+    <section class="delt" data-b="deltai" aria-labelledby="t-site">
       <img class="delt__logo" src="/assets/deltai-logo.png" width="400" height="120" alt="deltAI" loading="lazy">
       <h2 class="delt__title display" id="t-site" data-en="Organize, Automate and Scale Your Sales and Customer Service">Organize, Automatize e Escale seu Comercial e Atendimento</h2>
-      <a class="delt__btn" href="https://grupodeltai.com.br/?utm_source=instagram&utm_medium=bio&utm_campaign=linkbio&utm_content=v3" target="_blank" rel="noopener"><span data-en="Visit the website">Conhecer o site</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <a class="delt__btn" data-c="site-deltai" href="https://grupodeltai.com.br/?utm_source=instagram&utm_medium=bio&utm_campaign=linkbio&utm_content=v3" target="_blank" rel="noopener"><span data-en="Visit the website">Conhecer o site</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
 
       <div class="gains">
         <ul class="gains__row">
@@ -1224,10 +1226,10 @@
     </section>
 
     <!-- FERRAMENTAS -->
-    <h2 class="head display" id="ferramentas" data-en="Tools">Ferramentas</h2>
+    <h2 class="head display" id="ferramentas" data-b="ferramentas" data-en="Tools">Ferramentas</h2>
 
     <!-- as etiquetas são exemplos do que está em /ferramentas.html: se sair de lá, tirar daqui -->
-    <a class="kit" href="/ferramentas.html">
+    <a class="kit" data-b="ferramentas" data-c="ferramentas" href="/ferramentas.html">
       <span class="kit__board" aria-hidden="true">
         <span><b>Maestri</b><span data-en="agents on a canvas">agentes num canvas</span></span>
         <span><b>Goose</b><span data-en="coding agent">agente de código</span></span>
@@ -1241,24 +1243,24 @@
     </a>
 
     <!-- SOBRE MIM: texto, experiência, formação e habilidades -->
-    <div class="about__head" id="sobre-mim">
+    <div class="about__head" data-b="sobre" id="sobre-mim">
       <h2 class="head display" data-en="About me">Sobre mim</h2>
-      <button class="more" type="button" aria-expanded="false" aria-controls="sobre">
+      <button class="more" data-c="sobre-ler" type="button" aria-expanded="false" aria-controls="sobre">
         <span class="more__open" data-en="Read more">Ler mais</span><span class="more__close" data-en="Read less">Ler menos</span>
         <span class="more__ico" aria-hidden="true"></span>
       </button>
     </div>
 
-    <div class="about" id="sobre">
+    <div class="about" id="sobre" data-b="sobre">
       <p data-en="I've been building software since 2022 and, since 2023, structuring sales processes for companies. Today I'm a solo entrepreneur and I build my own apps: Fync, a B2B prospecting tool; Rotinus, a routine app; and Riva, a management app for beauty salons. I'm also the founder of deltAI, where I organize sales processes and automate customer service with AI for companies that already have demand but don't have a process yet.">Desenvolvo software desde 2022 e, desde 2023, estruturo processos comerciais para empresas. Hoje sou empreendedor individual e construo meus próprios aplicativos: o Fync, uma ferramenta de prospecção B2B; o Rotinus, um app de rotina; e o Riva, um app de gestão para salões de beleza. Também sou fundador da deltAI, onde organizo o processo comercial e automatizo o atendimento com IA de empresas que já têm demanda, mas ainda não têm processo.</p>
       <p data-en="My tech stack centers on TypeScript with React, Next.js, React Native and Node.js, plus Python, using AWS, Oracle, Vercel, Supabase and PostgreSQL. Lately I've been going deeper into AI-assisted development: I've used Claude Code and ChatGPT since they launched, and I direct 8 to 12 agents in parallel through Maestri on real projects.">Minha pilha de tecnologias se concentra em TypeScript com React, Next.js, React Native e Node.js, Python, usando AWS, Oracle, Vercel, Supabase e PostgreSQL. Ultimamente tenho me aprofundado em desenvolvimento assistido por IA: uso o Claude Code e o ChatGPT desde o lançamento e oriento de 8 a 12 agentes em paralelo pelo Maestri em projetos reais.</p>
       <p data-en="I live in Porto Alegre, Brazil. Before becoming an entrepreneur, I served as a Marine in the Brazilian Navy.">Moro em Porto Alegre, RS. Antes de empreender, servi como fuzileiro naval na Marinha.</p>
     </div>
 
     <!-- EXPERIÊNCIA: do mais recente ao mais antigo -->
-    <h2 class="head display" id="t-exp" data-en="Work experience">Experiência</h2>
+    <h2 class="head display" id="t-exp" data-b="experiencia" data-en="Work experience">Experiência</h2>
 
-    <ol class="card time" aria-labelledby="t-exp">
+    <ol class="card time" data-b="experiencia" aria-labelledby="t-exp">
       <li>
         <p class="time__when display">2022<span data-en="to today">até hoje</span></p>
         <img class="time__logo" src="/assets/marca-deltai.webp" width="144" height="144" alt="" loading="lazy">
@@ -1281,9 +1283,9 @@
     </ol>
 
     <!-- FORMAÇÃO -->
-    <h2 class="head display" id="t-edu" data-en="Education">Formação</h2>
+    <h2 class="head display" id="t-edu" data-b="formacao" data-en="Education">Formação</h2>
 
-    <ol class="card time" aria-labelledby="t-edu">
+    <ol class="card time" data-b="formacao" aria-labelledby="t-edu">
       <li>
         <p class="time__when display">2020<span data-en="to 2022">a 2022</span></p>
         <img class="time__logo" src="/assets/marca-anhanguera.webp" width="144" height="144" alt="" loading="lazy">
@@ -1295,9 +1297,9 @@
     </ol>
 
     <!-- HABILIDADES: tudo aqui vem do texto do "Sobre" e das notas do João -->
-    <h2 class="head display" id="t-skills" data-en="Skills">Habilidades</h2>
+    <h2 class="head display" id="t-skills" data-b="habilidades" data-en="Skills">Habilidades</h2>
 
-    <div class="card skills">
+    <div class="card skills" data-b="habilidades">
       <div>
         <h3 data-en="Engineering">Engenharia</h3>
         <ul><li>TypeScript</li><li>React</li><li>Next.js</li><li>React Native</li><li>Node.js</li><li>Python</li></ul>
@@ -1317,10 +1319,11 @@
     </div>
   </main>
 
-  <footer class="foot">
+  <footer class="foot" data-b="rodape">
     <img src="/assets/deltai-logo.png" width="400" height="120" alt="Grupo deltAI" data-en-alt="deltAI Group" loading="lazy">
     <p>Estratégias Digitais Deltai LTDA<br>Porto Alegre (RS)</p>
     <p style="margin-top:8px">&copy; 2026 João Quintana</p>
+    <p><a class="foot__priv" href="/privacidade.html" data-c="privacidade" data-en="Privacy">Privacidade</a></p>
   </footer>
   </div>
 
@@ -1502,9 +1505,12 @@
       setLang(asked === 'en' || asked === 'pt' ? asked : read('linkbio_lang') === 'en' ? 'en' : 'pt');
     })();
   </script>
-  <!-- Pixel da Meta: só no domínio oficial e depois que a página carregou -->
+  <!-- Medição própria (painel em /admin): data-b nomeia os blocos, data-c os botões; bloco ou botão novo precisa do seu, e do nome em admin/index.html -->
+  <script src="/medir.js" defer></script>
+  <!-- Pixel da Meta: só no domínio oficial, fora do quadro do painel e depois que a página carregou -->
   <script>
-    if (location.hostname === 'links.grupodeltai.com.br') addEventListener('load', function () {
+    if (location.hostname === 'links.grupodeltai.com.br' && window.top === window) addEventListener('load', function () {
+      try { if (localStorage.getItem('linkbio_fora')) return; } catch (e) {}
       !function(f,b,e,v,n,t,s)
       {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
       n.callMethod.apply(n,arguments):n.queue.push(arguments)};
