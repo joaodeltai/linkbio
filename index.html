@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>João Quintana | IA no WhatsApp e processo comercial</title>
   <meta name="description" content="Empreendedor à frente da DeltAI e outras ferramentas. Desenvolvendo processo comercial, IA para atendimento e software há mais de 4 anos.">
-  <!-- Página de links: sem formulário; o Pixel da Meta fica no fim e só roda no domínio oficial. Endereço oficial: a raiz do site (canonical).
+  <!-- Página de links, com o formulário da comunidade no fim; o Pixel da Meta fica no fim e só roda no domínio oficial. Endereço oficial: a raiz do site (canonical).
        O JavaScript cuida de idioma, modo claro/escuro, "Ler mais", as linhas de benefícios e a contagem dos números.
        Mesmo padrão das outras (topo em vídeo + coluna de cards), com outros blocos:
        folha com o nome que sobe por cima do vídeo parado, trilho horizontal de pôsteres (projetos),
@@ -228,6 +228,8 @@
       --client-logo: none;
       --grip: rgba(25, 22, 19, 0.26);
       --sheet-edge: rgba(255, 255, 255, 0.7);
+      --field: rgba(25, 22, 19, 0.5);
+      --error: #A3271C;
       --blue: #39AFFF;
       --cobalt: #2145DD;
       --cobalt-deep: #11206F;
@@ -252,6 +254,8 @@
       --client-logo: brightness(0) invert(1);
       --grip: rgba(245, 238, 226, 0.42);
       --sheet-edge: rgba(245, 238, 226, 0.2);
+      --field: rgba(245, 238, 226, 0.45);
+      --error: #FF9C8F;
     }
 
     *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
@@ -895,6 +899,42 @@
     .skills ul { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 9px; }
     .skills li { padding: 6px 13px 7px; border-radius: 999px; box-shadow: inset 0 0 0 1.5px var(--line); font-size: 14.5px; font-weight: 600; line-height: 1.3; }
 
+    /* ========== COMUNIDADE: formulário solto na página, sem cartão ========== */
+    .join { margin-top: 56px; }
+    .join .head { margin-top: 0; }
+    .join form { display: grid; gap: 16px; margin-top: 24px; }
+    .join label { display: block; margin-bottom: 7px; font-size: 15px; font-weight: 600; }
+    .join input, .join__dial {
+      width: 100%;
+      height: 56px;
+      border: 0;
+      border-radius: 18px;
+      background: none;
+      box-shadow: inset 0 0 0 1.5px var(--field);
+      color: inherit;
+      font: 500 17px var(--sans);
+    }
+    .join input { padding: 0 18px; -webkit-appearance: none; appearance: none; }
+    .join input[aria-invalid="true"] { box-shadow: inset 0 0 0 2px var(--error); }
+    .join__phone { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 8px; }
+    /* o seletor de país fica por cima, invisível; o que aparece é só o código */
+    .join__dial { position: relative; display: flex; align-items: center; justify-content: center; gap: 7px; }
+    .join__dial svg { width: 11px; height: 11px; }
+    .join__dial select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; font-size: 16px; cursor: pointer; }
+    .join__dial:focus-within { outline: 3px solid var(--ink); outline-offset: 3px; }
+    .join__err { margin-top: 6px; font-size: 14.5px; line-height: 1.35; color: var(--error); }
+    .join__err:empty { display: none; }
+    .join .go { width: 100%; margin-top: 4px; border: 0; background: var(--ink); color: var(--page); font-family: inherit; text-align: left; cursor: pointer; }
+    .join .go .round { background: var(--page); color: var(--ink); }
+    .join .go:disabled { opacity: 0.6; cursor: default; }
+    .join__legal { font-size: 13.5px; line-height: 1.45; color: var(--muted); text-wrap: pretty; }
+    .join__legal a { text-decoration: underline; text-underline-offset: 3px; }
+    .join__ok { margin-top: 24px; }
+    .join__ok h3 { font-size: 22px; line-height: 1.15; text-wrap: balance; }
+    .join__ok .go { margin-top: 18px; }
+    .join__ok h3:focus { outline: none; }
+    .join [hidden] { display: none; }
+
     /* ========== RODAPÉ ========== */
     .foot {
       max-width: 520px;
@@ -1317,6 +1357,41 @@
         <ul><li data-en="Sales process">Processo comercial</li><li data-en="Consultative selling">Vendas consultivas</li><li data-en="Sales funnel">Funil de vendas</li><li data-en="Customer service automation">Automação de atendimento</li></ul>
       </div>
     </div>
+
+    <!-- COMUNIDADE: grava em "leads" (origem "comunidade") pela rota /cadastro e depois mostra o grupo do WhatsApp -->
+    <section class="join" data-b="comunidade" id="comunidade" aria-labelledby="t-com">
+      <h2 class="head display" id="t-com" data-en="Join the community">Faça parte da comunidade</h2>
+      <p class="lead" data-en="A WhatsApp group, in Portuguese, for people building with tech and AI. Ask questions, meet other builders and see first what I'm working on.">Um grupo no WhatsApp para quem constrói com tecnologia e IA. Lá tu tira dúvidas, conhece quem também está construindo e vê antes o que eu estou fazendo.</p>
+
+      <form id="form-com" novalidate>
+        <div>
+          <label for="com-nome" data-en="Name">Nome</label>
+          <input id="com-nome" name="name" type="text" autocomplete="name" autocapitalize="words" maxlength="120" required aria-describedby="err-nome">
+          <p class="join__err" id="err-nome"></p>
+        </div>
+        <div>
+          <label for="com-email" data-en="Email">E-mail</label>
+          <input id="com-email" name="email" type="email" autocomplete="email" maxlength="254" required aria-describedby="err-email">
+          <p class="join__err" id="err-email"></p>
+        </div>
+        <div>
+          <label for="com-zap">WhatsApp</label>
+          <div class="join__phone">
+            <span class="join__dial"><span id="com-ddi" aria-hidden="true">+55</span><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg><select id="com-pais" aria-label="País do telefone" data-en-label="Phone country" autocomplete="off"></select></span>
+            <input id="com-zap" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel-national" maxlength="24" required aria-describedby="err-zap">
+          </div>
+          <p class="join__err" id="err-zap"></p>
+        </div>
+        <button class="go" type="submit" data-c="comunidade-enviar"><span data-en="Join the community">Entrar na comunidade</span> <span class="round"><svg aria-hidden="true"><use href="#i-arrow"/></svg></span></button>
+        <p class="join__err" id="err-envio" role="alert"></p>
+        <p class="join__legal"><span data-en="By joining, you agree to get messages from me on WhatsApp and by email. You can leave whenever you want.">Ao entrar, tu aceita receber mensagens minhas por WhatsApp e e-mail. Dá para sair quando quiser.</span> <a href="/privacidade.html" data-c="privacidade" data-en="Privacy">Privacidade</a></p>
+      </form>
+
+      <div class="join__ok" id="com-ok" hidden>
+        <h3 class="display" tabindex="-1" data-en="You're signed up. Now open the group.">Cadastro feito. Agora é só abrir o grupo.</h3>
+        <a class="go" data-c="comunidade-grupo" href="https://chat.whatsapp.com/LXmocuXlr7b0FNE2FKO5a1" target="_blank" rel="noopener noreferrer"><span data-en="Open the WhatsApp group">Abrir o grupo no WhatsApp</span> <span class="round"><svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
+      </div>
+    </section>
   </main>
 
   <footer class="foot" data-b="rodape">
@@ -1505,8 +1580,93 @@
       setLang(asked === 'en' || asked === 'pt' ? asked : read('linkbio_lang') === 'en' ? 'en' : 'pt');
     })();
   </script>
-  <!-- Medição própria (painel em /admin): data-b nomeia os blocos, data-c os botões; bloco ou botão novo precisa do seu, e do nome em admin/index.html -->
+  <!-- Formulário da comunidade -->
+  <script>
+    (function () {
+      var root = document.documentElement, form = document.getElementById('form-com');
+      var pais = document.getElementById('com-pais'), ddi = document.getElementById('com-ddi');
+      // chave pública do Supabase: só identifica o projeto, não dá acesso aos dados
+      var CHAVE = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJxYmlqcmNkYmhnYmR6bmxxZGx1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzU0MzU1NzgsImV4cCI6MjA5MTAxMTU3OH0.WVn_DcR7RcBZiwITo_JJpqdyQ5iKeBKomn65nzqC3Yg';
+      var campo = { nome: form.elements.name, email: form.elements.email, zap: form.elements.whatsapp };
+      var BR = /^(1[1-9]|2[12478]|3[1234578]|4[1-9]|5[1345]|6[1-9]|7[134579]|8[1-9]|9[1-9])(9\d{8}|[2-5]\d{7})$/;
+      var DDI = { BR: 55, PT: 351, US: 1, DE: 49, AO: 244, AR: 54, AU: 61, BE: 32, BO: 591, CA: 1, CL: 56, CN: 86, CO: 57, CR: 506, EC: 593, SV: 503, ES: 34, FR: 33, GT: 502, HN: 504, IN: 91, IE: 353, IT: 39, JP: 81, MX: 52, MZ: 258, NI: 505, NO: 47, NZ: 64, NL: 31, PA: 507, PY: 595, PE: 51, GB: 44, DO: 1, SE: 46, CH: 41, UY: 598, VE: 58 };
+      var TXT = {
+        nome: ['Escreve o teu nome.', 'Enter your name.'],
+        email: ['Confere o e-mail: falta algo ou tem letra trocada.', 'Check your email: something is missing or misspelled.'],
+        zapBR: ['Confere o número, com DDD. Exemplo: (51) 99999‑1234.', 'Check the number, including the area code.'],
+        zap: ['Confere o número do WhatsApp.', 'Check your WhatsApp number.'],
+        rede: ['Não consegui enviar. Confere a internet e tenta de novo.', "Couldn't send it. Check your connection and try again."],
+        outro: ['Não consegui salvar o cadastro. Confere os dados e tenta de novo.', "Couldn't save your details. Check them and try again."]
+      };
+      function t(k) { return TXT[k][root.lang === 'en' ? 1 : 0]; }
+      function erro(k, texto) {
+        document.getElementById('err-' + k).textContent = texto || '';
+        if (campo[k]) { if (texto) campo[k].setAttribute('aria-invalid', 'true'); else campo[k].removeAttribute('aria-invalid'); }
+      }
+
+      // lista de países no idioma da página; Brasil, Portugal e Estados Unidos primeiro
+      function listar() {
+        var atual = pais.value || 'BR', nomes = null;
+        try { nomes = new Intl.DisplayNames([root.lang], { type: 'region' }); } catch (e) {}
+        var todos = Object.keys(DDI).map(function (c) { return [c, nomes ? nomes.of(c) : c]; });
+        var resto = todos.slice(3).sort(function (a, b) { return a[1].localeCompare(b[1], root.lang); });
+        pais.textContent = '';
+        todos.slice(0, 3).concat(resto).forEach(function (p) { pais.add(new Option(p[1] + ' +' + DDI[p[0]], p[0])); });
+        pais.value = atual;
+      }
+      listar();
+      new MutationObserver(listar).observe(root, { attributes: true, attributeFilter: ['lang'] });
+
+      // devolve +5551999991234, ou vazio se o número não fecha
+      function telefone() {
+        var cru = campo.zap.value.trim(), d = cru.replace(/\D/g, ''), cod = String(DDI[pais.value]);
+        if (/(\d)\1{7}/.test(d)) return '';
+        if (cru[0] === '+' && d.indexOf(cod) !== 0) return d.length >= 8 && d.length <= 15 ? '+' + d : '';
+        if (cru[0] === '+') d = d.slice(cod.length);
+        if (pais.value !== 'BR') return d.length >= 6 && (cod + d).length <= 15 ? '+' + cod + d : '';
+        d = d.replace(/^0+/, '');
+        if (d.length > 11 && d.indexOf('55') === 0) d = d.slice(2);
+        return BR.test(d) ? '+55' + d : '';
+      }
+      function arrumar() {
+        var v = telefone();
+        if (pais.value === 'BR' && v.indexOf('+55') === 0) campo.zap.value = v.slice(3).replace(/^(\d\d)(\d+)(\d{4})$/, '($1) $2-$3');
+      }
+      pais.addEventListener('change', function () { ddi.textContent = '+' + DDI[pais.value]; erro('zap'); arrumar(); });
+      campo.zap.addEventListener('blur', arrumar);
+      Object.keys(campo).forEach(function (k) { campo[k].addEventListener('input', function () { erro(k); }); });
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var btn = form.querySelector('button'), nome = campo.nome.value.trim().replace(/\s+/g, ' '), email = campo.email.value.trim().toLowerCase(), zap = telefone();
+        if (btn.disabled) return;
+        erro('envio');
+        erro('nome', nome ? '' : t('nome'));
+        erro('email', /^[^\s@]+@[^\s@]+\.[^\s@.]{2,}$/.test(email) && !/\.(con|comm|cim|vom|xom)$/.test(email) ? '' : t('email'));
+        erro('zap', zap ? '' : t(pais.value === 'BR' ? 'zapBR' : 'zap'));
+        var ruim = form.querySelector('[aria-invalid]');
+        if (ruim) { ruim.focus(); return; }
+        btn.disabled = true;
+        fetch('/cadastro', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + CHAVE }, body: JSON.stringify({ name: nome, email: email, whatsapp: zap, source: 'comunidade' }) })
+          .then(function (r) {
+            if (!r.ok) { erro('envio', t('outro')); return; }
+            form.hidden = true;
+            var ok = document.getElementById('com-ok');
+            ok.hidden = false;
+            ok.querySelector('h3').focus({ preventScroll: true });
+            ok.scrollIntoView({ block: 'center' });
+            // avisa o Tag Manager e o Pixel, sem mandar nome, e-mail nem telefone
+            (window.dataLayer = window.dataLayer || []).push({ event: 'cadastro_comunidade' });
+            if (window.fbq) fbq('track', 'Lead');
+          }, function () { erro('envio', t('rede')); })
+          .then(function () { btn.disabled = false; });
+      });
+    })();
+  </script>
+  <!-- Medição própria (painel em /admin): data-b nomeia os blocos, data-c os botões; bloco ou botão novo precisa do seu, e do nome em admin/painel.js -->
   <script src="/medir.js" defer></script>
+  <!-- Google Tag Manager: o código do contêiner fica em tags.js -->
+  <script src="/tags.js" defer></script>
   <!-- Pixel da Meta: só no domínio oficial, fora do quadro do painel e depois que a página carregou -->
   <script>
     if (location.hostname === 'links.grupodeltai.com.br' && window.top === window) addEventListener('load', function () {

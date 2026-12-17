@@ -15,6 +15,10 @@
     {
       "source": "/registro",
       "destination": "https://bqbijrcdbhgbdznlqdlu.supabase.co/functions/v1/registrar"
+    },
+    {
+      "source": "/cadastro",
+      "destination": "https://bqbijrcdbhgbdznlqdlu.supabase.co/functions/v1/create-lead"
     }
   ]
 }

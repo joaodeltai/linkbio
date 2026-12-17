@@ -96,17 +96,16 @@ Deno.serve(async (req) => {
     if (tela === "videos") return json(req, await rpc("painel_videos"));
 
     if (tela === "contatos") {
-      const pular = Math.max(0, parseInt(q.get("pular") || "0") || 0);
-      // a busca entra num filtro montado em texto: fica só com o que nome, e-mail e telefone usam
-      const busca = (q.get("busca") || "").replace(/[^\p{L}\p{N}@.+\- _]/gu, "").trim().slice(0, 60);
-      const fonte = q.get("fonte") || "";
-      let consulta = supabase.from("leads").select("id,name,email,whatsapp,source,created_at", { count: "exact" })
-        .order("created_at", { ascending: false }).order("id", { ascending: false }).range(pular, pular + 49);
-      if (busca) consulta = consulta.or(`name.ilike."%${busca}%",email.ilike."%${busca}%",whatsapp.ilike."%${busca}%"`);
-      if (SLUG.test(fonte)) consulta = consulta.eq("source", fonte);
-      const { data, count, error } = await consulta;
-      if (error) throw error;
-      return json(req, { total: count, itens: data });
+      // vai a lista inteira: a planilha do painel filtra, ordena e junta cadastros repetidos no navegador
+      const itens: unknown[] = [];
+      for (;;) {
+        const { data, error } = await supabase.from("leads").select("id,name,email,whatsapp,source,created_at")
+          .order("id").range(itens.length, itens.length + 999);
+        if (error) throw error;
+        if (!data.length) break;
+        itens.push(...data);
+      }
+      return json(req, { total: itens.length, itens });
     }
 
     const { data: primeira, error: erroPrimeira } = await supabase.from("visitas").select("criada_em").order("criada_em").limit(1).maybeSingle();

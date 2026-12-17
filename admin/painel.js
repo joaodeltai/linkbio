@@ -7,20 +7,21 @@ const BLOCOS = [
   ['topo', 'Topo', 1], ['intro', 'Apresentação'], ['atalhos', 'Atalhos', 1], ['ia', 'IA no WhatsApp', 1], ['clientes', 'Clientes'],
   ['fync', 'Fync', 1], ['langlead', 'LangLead', 1], ['rotinus', 'Rotinus'], ['p3s', 'Protocolo 3S', 1], ['deltai', 'Site da deltAI', 1],
   ['ferramentas', 'Ferramentas', 1], ['sobre', 'Sobre mim', 1], ['experiencia', 'Experiência'], ['formacao', 'Formação'],
-  ['habilidades', 'Habilidades'], ['rodape', 'Rodapé', 1]
+  ['habilidades', 'Habilidades'], ['comunidade', 'Comunidade', 1], ['rodape', 'Rodapé', 1]
 ];
 // Os botões: o data-c do index.html
 const BOTOES = {
   idioma: 'Trocar idioma', tema: 'Claro ou escuro', instagram: 'Instagram', linkedin: 'LinkedIn', github: 'GitHub',
   'ir-projetos': 'Atalho Projetos', 'ir-ferramentas': 'Atalho Ferramentas', 'ir-sobre-mim': 'Atalho Sobre mim',
   'ia-testar': 'Testar a IA no WhatsApp', fync: 'Cartão do Fync', langlead: 'Cartão do LangLead', p3s: 'Cartão do Protocolo 3S',
-  'site-deltai': 'Conhecer o site da deltAI', ferramentas: 'Cartão Ferramentas', 'sobre-ler': 'Ler mais', privacidade: 'Privacidade'
+  'site-deltai': 'Conhecer o site da deltAI', ferramentas: 'Cartão Ferramentas', 'sobre-ler': 'Ler mais', privacidade: 'Privacidade',
+  'comunidade-enviar': 'Entrar na comunidade', 'comunidade-grupo': 'Abrir o grupo no WhatsApp'
 };
 const ORIGENS = {
   direto: 'Direto, sem origem', instagram: 'Instagram', facebook: 'Facebook', youtube: 'YouTube', tiktok: 'TikTok', linkedin: 'LinkedIn',
   whatsapp: 'WhatsApp', x: 'X', threads: 'Threads', google: 'Google', bing: 'Bing', chatgpt: 'ChatGPT'
 };
-const FONTES = { ferramentas: 'Ferramentas', 'the-claw': 'The Claw', prompts: 'Prompts' };
+const FONTES = { comunidade: 'Comunidade', ferramentas: 'Ferramentas', 'the-claw': 'The Claw', prompts: 'Prompts' };
 const PERIODO_ANTES = { hoje: 'ontem até esta hora', 7: 'os 7 dias anteriores', 30: 'os 30 dias anteriores', 90: 'os 90 dias anteriores' };
 
 // ---------- ajudantes ----------
@@ -466,28 +467,144 @@ async function telaVideos() {
 }
 
 // ---------- contatos ----------
-const contato = { busca: '', fonte: '' };
+const DDDS = {
+  SP: '11 12 13 14 15 16 17 18 19', RJ: '21 22 24', ES: '27 28', MG: '31 32 33 34 35 37 38', PR: '41 42 43 44 45 46', SC: '47 48 49', RS: '51 53 54 55',
+  DF: '61', GO: '62 64', TO: '63', MT: '65 66', MS: '67', AC: '68', RO: '69', BA: '71 73 74 75 77', SE: '79', PE: '81 87', AL: '82', PB: '83', RN: '84',
+  CE: '85 88', PI: '86 89', PA: '91 93 94', AM: '92 97', RR: '95', AP: '96', MA: '98 99'
+};
+const UF = Object.fromEntries(Object.entries(DDDS).flatMap(([uf, l]) => l.split(' ').map(d => [d, uf])));
+const FORA = 'Fora do Brasil';
+const EMAIL_GRATIS = /@(gmail|googlemail|hotmail|outlook|live|msn|icloud|me|mac|yahoo|ymail|bol|uol|terra|ig|globo|proton|protonmail|aol|gmx|mail|zoho|tuta|teste|test|exemplo|example)\./;
+const EMAIL_RUIM = /\.(con|comm|cim|vom|xom)$|@(teste|test|exemplo|example)\.|@(gmial|gmai|gamil|gmal|hotmial|hotmal|outlok)\./;
+
+// Os cadastros antigos têm telefone escrito de vários jeitos. Sai sempre com o código do país, ou marcado para conferir.
+function lerTelefone(cru) {
+  let d = (cru || '').replace(/\D/g, '');
+  const mais = (cru || '').trim().startsWith('+');
+  if (!d) return { texto: '', bom: false, uf: '' };
+  const ruim = { texto: cru.trim(), bom: false, uf: '', chave: '' };
+  if (/(\d)\1{7}/.test(d)) return ruim;
+  if (!mais && (d.length === 10 || d.length === 11)) d = '55' + d;
+  if (d.startsWith('55')) {
+    let r = d.slice(2);
+    if (r.length > 11 && r.startsWith('55')) r = r.slice(2);
+    r = r.replace(/^0+/, '');
+    if (/^\d\d[6-9]\d{7}$/.test(r)) r = r.slice(0, 2) + '9' + r.slice(2); // celular antigo, sem o nono dígito
+    if (!UF[r.slice(0, 2)] || !/^\d\d(9\d{8}|[2-5]\d{7})$/.test(r)) return ruim;
+    return { texto: r.replace(/^(\d\d)(\d+)(\d{4})$/, '($1) $2-$3'), bom: true, uf: UF[r.slice(0, 2)], chave: '55' + r };
+  }
+  return d.length >= 10 && d.length <= 15 ? { texto: '+' + d, bom: true, uf: FORA, chave: d } : ruim;
+}
+
+// Mesmo e-mail ou mesmo telefone é a mesma pessoa: vira uma linha só, com todos os cadastros dela
+function juntarPessoas(cadastros) {
+  const pai = cadastros.map((_, i) => i), visto = new Map();
+  const raiz = i => { while (pai[i] !== i) i = pai[i] = pai[pai[i]]; return i; };
+  const lidos = cadastros.map((c, i) => {
+    const email = c.email.trim().toLowerCase(), tel = lerTelefone(c.whatsapp);
+    for (const k of [email && !EMAIL_RUIM.test(email) && 'e' + email, tel.bom && 't' + tel.chave]) {
+      if (!k) continue;
+      if (visto.has(k)) pai[raiz(i)] = raiz(visto.get(k)); else visto.set(k, i);
+    }
+    return { nome: c.name.trim().replace(/\s+/g, ' '), email, tel, fonte: c.source, data: c.created_at };
+  });
+  const grupos = new Map();
+  lidos.forEach((c, i) => { const r = raiz(i); grupos.has(r) ? grupos.get(r).push(c) : grupos.set(r, [c]); });
+  return [...grupos.values()].map(g => {
+    g.sort((a, b) => b.data.localeCompare(a.data));
+    const emails = [...new Set(g.map(c => c.email))].sort((a, b) => EMAIL_RUIM.test(a) - EMAIL_RUIM.test(b));
+    const tels = [...new Map(g.map(c => [c.tel.chave || c.tel.texto, c.tel])).values()].sort((a, b) => b.bom - a.bom);
+    const nome = g.map(c => c.nome).reduce((a, b) => b.split(' ').length > a.split(' ').length ? b : a);
+    const p = { nome, emails, tels, uf: tels[0].uf, fontes: [...new Set(g.map(c => c.fonte))], data: g[0].data };
+    p.conferir = !tels[0].bom || EMAIL_RUIM.test(emails[0]);
+    p.empresa = !EMAIL_GRATIS.test(emails[0]) && !EMAIL_RUIM.test(emails[0]);
+    p.procura = semAcento([...g.map(c => c.nome), ...emails, ...tels.map(x => x.texto)].join(' '));
+    p.numeros = tels.map(x => x.chave || x.texto.replace(/\D/g, '')).join(' ');
+    return p;
+  });
+}
+const semAcento = v => v.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+const mesDe = iso => data(iso, { year: 'numeric', month: '2-digit' }).split('/').reverse().join('-');
+const nomeMes = m => data(m + '-15T12:00:00Z', { month: 'long', year: 'numeric' });
+
+function baixarPlanilha(pessoas) {
+  // texto que começa com sinal de conta viraria fórmula no Excel
+  const cel = v => `"${String(v).replace(/^[=+\-@\t\r]/, "'$&").replace(/"/g, '""')}"`;
+  const linhas = [['Nome', 'E-mail', 'Telefone', 'Estado', 'Cadastro', 'Data', 'Outros contatos'], ...pessoas.map(p => [
+    p.nome, p.emails[0], p.tels[0].bom ? p.tels[0].chave.replace(/^55(\d\d)(\d+)(\d{4})$/, '55 $1 $2-$3') : p.tels[0].texto, p.uf,
+    p.fontes.map(f => FONTES[f] || f).join(', '), data(p.data, { day: '2-digit', month: '2-digit', year: 'numeric' }),
+    [...p.emails.slice(1), ...p.tels.slice(1).map(x => x.texto)].join(', ')])];
+  const url = URL.createObjectURL(new Blob(['﻿' + linhas.map(l => l.map(cel).join(';')).join('\r\n')], { type: 'text/csv;charset=utf-8' }));
+  h('a', { href: url, download: `contatos-${new Date().toLocaleDateString('sv-SE')}.csv` }).click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+const contato = { busca: '', fonte: '', uf: '', mes: '', tipo: '', ordem: 'data', desce: true };
+const TIPOS = {
+  zap: ['Com WhatsApp certo', p => p.tels[0].bom], empresa: ['E-mail de empresa', p => p.empresa],
+  varios: ['Mais de um cadastro', p => p.fontes.length > 1], conferir: ['Para conferir', p => p.conferir]
+};
+const COLUNAS = [['nome', 'Nome', p => semAcento(p.nome)], ['email', 'E-mail', p => p.emails[0]], ['tel', 'Telefone', p => (p.tels[0].bom ? '0' : '1') + (p.tels[0].chave || p.tels[0].texto)],
+  ['uf', 'Estado', p => p.uf || 'zz'], ['fonte', 'Cadastro', p => p.fontes.map(f => FONTES[f] || f).sort().join()], ['data', 'Data', p => p.data]];
+
 async function telaContatos() {
-  const url = pular => 'admin-dados?' + new URLSearchParams({ tela: 'contatos', ...contato, pular });
-  const resultado = h('div', { 'aria-live': 'polite' });
-  let pedido = 0, espera;
-  const mostrar = async () => {
-    const meu = ++pedido;
-    const d = await pedir(url(0));
-    if (meu !== pedido) return;
-    resultado.replaceChildren(h('p', { class: 'fraco', style: 'margin:16px 0 4px' }, plural(d.total, 'contato', 'contatos')), ...listaLonga(d, p => pedir(url(p)), c => h('div', { class: 'item' },
-      h('div', {}, h('h3', {}, c.name), h('p', {}, h('a', { href: 'mailto:' + c.email }, c.email), c.whatsapp && ', ', c.whatsapp && h('a', { href: 'https://wa.me/' + c.whatsapp.replace(/\D/g, ''), target: '_blank', rel: 'noopener' }, c.whatsapp))),
-      h('p', { class: 'num' }, `${FONTES[c.source] || c.source}, ${data(c.created_at, { day: '2-digit', month: '2-digit', year: 'numeric' })}`))));
-  };
-  const falhou = e => resultado.replaceChildren(h('p', { class: 'erro', role: 'alert' }, e.message));
-  const tela = h('section', { class: 'cartao' }, h('h2', {}, 'Contatos'),
-    h('p', { class: 'fraco' }, 'Quem deixou nome e telefone nos cadastros antigos da página.'),
-    h('div', { class: 'linha-form linha-form--2' },
-      h('label', {}, 'Buscar', h('input', { type: 'search', value: contato.busca, placeholder: 'Nome, e-mail ou telefone', oninput: e => { contato.busca = e.target.value; clearTimeout(espera); espera = setTimeout(() => mostrar().catch(falhou), 300); } })),
-      h('label', {}, 'Cadastro', h('select', { onchange: e => { contato.fonte = e.target.value; mostrar().catch(falhou); } }, h('option', { value: '' }, 'Todos'), Object.entries(FONTES).map(([v, t]) => h('option', { value: v, selected: v === contato.fonte }, t))))),
-    resultado);
-  await mostrar();
-  return tela;
+  const d = await pedir('admin-dados?tela=contatos');
+  const pessoas = juntarPessoas(d.itens);
+  if (!pessoas.length) return h('p', { class: 'vazio' }, 'Ainda sem contatos.');
+  const conta = lista => [...lista.reduce((m, k) => m.set(k, (m.get(k) || 0) + 1), new Map())];
+  const porQtd = (a, b) => b[1] - a[1];
+  const escolha = (k, rotulo, todos, ops) => h('label', {}, rotulo, h('select', { 'data-k': k, onchange: e => { contato[k] = e.target.value; pintar(); } },
+    h('option', { value: '' }, todos), ops.map(([v, nome, q]) => h('option', { value: v, selected: v === contato[k] }, `${nome} (${n(q)})`))));
+
+  const corpo = h('tbody'), resumo = h('p', { role: 'status' }), limpar = h('button', { class: 'bt', type: 'button', onclick: () => {
+    Object.assign(contato, { busca: '', fonte: '', uf: '', mes: '', tipo: '' });
+    filtros.querySelectorAll('input, select').forEach(c => { c.value = ''; });
+    pintar();
+  } }, 'Limpar filtros');
+  const baixar = h('button', { class: 'bt bt--cheio', type: 'button', onclick: () => baixarPlanilha(vistas) }, 'Baixar planilha');
+  const cabeca = COLUNAS.map(([k, nome]) => h('th', { scope: 'col', 'data-k': k }, h('button', { type: 'button', onclick: () => {
+    contato.desce = contato.ordem === k ? !contato.desce : k === 'data'; contato.ordem = k; pintar();
+  } }, nome)));
+  let vistas = [], prontas = 0;
+
+  const linha = p => h('tr', {},
+    h('th', { scope: 'row' }, p.nome),
+    h('td', {}, p.emails.map(e => h('div', {}, h('a', { href: 'mailto:' + e, class: EMAIL_RUIM.test(e) && 'duvida' }, e)))),
+    h('td', { class: 'num' }, p.tels.map(x => h('div', {}, x.bom ? h('a', { href: 'https://wa.me/' + x.chave, target: '_blank', rel: 'noopener' }, x.texto) : h('span', { class: 'duvida' }, x.texto || 'Sem telefone')))),
+    h('td', {}, p.uf),
+    h('td', {}, p.fontes.map(f => h('span', { class: 'marca' }, FONTES[f] || f))),
+    h('td', { class: 'num' }, data(p.data, { day: '2-digit', month: '2-digit', year: 'numeric' })));
+  // desenha aos poucos, conforme a planilha rola
+  const mais = () => { corpo.append(...vistas.slice(prontas, prontas + 120).map(linha)); prontas = Math.min(prontas + 120, vistas.length); };
+
+  function pintar() {
+    const busca = semAcento(contato.busca.trim()), num = /^[\d\s()+-]{3,}$/.test(busca) && busca.replace(/\D/g, '');
+    vistas = pessoas.filter(p => (!busca || p.procura.includes(busca) || (num && p.numeros.includes(num))) && (!contato.fonte || p.fontes.includes(contato.fonte)) &&
+      (!contato.uf || p.uf === contato.uf) && (!contato.mes || mesDe(p.data) === contato.mes) && (!contato.tipo || TIPOS[contato.tipo][1](p)));
+    const valor = COLUNAS.find(c => c[0] === contato.ordem)[2], lado = contato.desce ? -1 : 1;
+    vistas = vistas.map(p => [valor(p), p]).sort((a, b) => (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0) * lado).map(x => x[1]);
+    cabeca.forEach(th => th.dataset.k === contato.ordem ? th.setAttribute('aria-sort', contato.desce ? 'descending' : 'ascending') : th.removeAttribute('aria-sort'));
+    corpo.replaceChildren(); prontas = 0; mais(); caixa.scrollTop = 0;
+    if (!vistas.length) corpo.append(h('tr', {}, h('td', { colspan: COLUNAS.length, class: 'planilha__nada' }, 'Nenhum contato com esses filtros.')));
+    const filtrado = vistas.length !== pessoas.length;
+    resumo.replaceChildren(h('b', {}, plural(vistas.length, 'pessoa', 'pessoas')), filtrado ? ` de ${n(pessoas.length)}` : `, de ${plural(d.total, 'cadastro', 'cadastros')}`);
+    limpar.hidden = !(contato.busca || contato.fonte || contato.uf || contato.mes || contato.tipo);
+    baixar.disabled = !vistas.length;
+  }
+
+  let espera;
+  const filtros = h('div', { class: 'peneira' },
+    h('label', { class: 'peneira__busca' }, 'Buscar', h('input', { type: 'search', value: contato.busca, placeholder: 'Nome, e-mail ou telefone', oninput: e => { contato.busca = e.target.value; clearTimeout(espera); espera = setTimeout(pintar, 120); } })),
+    escolha('fonte', 'Cadastro', 'Todos', conta(pessoas.flatMap(p => p.fontes)).sort(porQtd).map(([k, q]) => [k, FONTES[k] || k, q])),
+    escolha('uf', 'Estado', 'Todos', conta(pessoas.map(p => p.uf).filter(Boolean)).sort(porQtd).map(([k, q]) => [k, k, q])),
+    escolha('mes', 'Data', 'Qualquer data', conta(pessoas.map(p => mesDe(p.data))).sort((a, b) => b[0].localeCompare(a[0])).map(([k, q]) => [k, nomeMes(k), q])),
+    escolha('tipo', 'Mostrar', 'Todo mundo', Object.entries(TIPOS).map(([k, [nome, f]]) => [k, nome, pessoas.filter(f).length])));
+  const caixa = h('div', { class: 'planilha', tabindex: '0', role: 'region', 'aria-label': 'Planilha de contatos', onscroll: () => {
+    if (prontas < vistas.length && caixa.scrollTop + caixa.clientHeight > caixa.scrollHeight - 900) mais();
+  } }, h('table', {}, h('thead', {}, h('tr', {}, cabeca)), corpo));
+  pintar();
+  return h('section', {}, filtros, h('div', { class: 'planilha__topo' }, resumo, h('div', { class: 'item__acoes' }, limpar, baixar)), caixa,
+    h('p', { class: 'fraco planilha__nota' }, 'Quem se cadastrou mais de uma vez com o mesmo e-mail ou telefone aparece numa linha só. O estado vem do DDD.'));
 }
 
 // ---------- ferramentas ----------

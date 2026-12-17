@@ -1,18 +1,14 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
-const corsHeaders = {
-  "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Headers": "Content-Type, Authorization",
-  "Access-Control-Allow-Methods": "POST, OPTIONS",
-};
-
-const VALID_SOURCES = ["prompts", "ferramentas", "the-claw"];
+// A página chama por /cadastro (vercel.json), no mesmo domínio: não precisa liberar outros sites
+const SITE = "https://links.grupodeltai.com.br";
+const VALID_SOURCES = ["comunidade"];
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 function jsonResponse(body: Record<string, unknown>, status: number): Response {
   return new Response(JSON.stringify(body), {
     status,
-    headers: { ...corsHeaders, "Content-Type": "application/json" },
+    headers: { "Content-Type": "application/json", "Cache-Control": "no-store" },
   });
 }
 
@@ -26,13 +22,11 @@ async function readJsonObject(req: Request): Promise<Record<string, unknown> | n
 }
 
 Deno.serve(async (req) => {
-  // CORS preflight
-  if (req.method === "OPTIONS") {
-    return new Response(null, { status: 204, headers: corsHeaders });
-  }
-
   if (req.method !== "POST") {
     return jsonResponse({ error: "Method not allowed" }, 405);
+  }
+  if (req.headers.get("Origin") !== SITE) {
+    return jsonResponse({ error: "Origem não permitida" }, 403);
   }
 
   try {
@@ -63,13 +57,8 @@ Deno.serve(async (req) => {
       return jsonResponse({ error: "Origem inválida" }, 400);
     }
 
-    // Validação básica de telefone (E.164: 7-15 dígitos, quando informado)
-    if (cleanedWhatsapp) {
-      const digits = cleanedWhatsapp.replace(/\D/g, "");
-      if (digits.length < 7 || digits.length > 15) {
-        return jsonResponse({ error: "Número de telefone inválido." }, 400);
-      }
-    } else if (whatsapp != null) {
+    // Telefone sempre com o código do país: +5551999999999
+    if (!/^\+[1-9]\d{6,14}$/.test(cleanedWhatsapp)) {
       return jsonResponse({ error: "Número de telefone inválido." }, 400);
     }
 
@@ -98,10 +87,15 @@ Deno.serve(async (req) => {
       Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!
     );
 
+    // quem envia de novo com os mesmos dados não vira um segundo contato
+    const { data: igual } = await supabase.from("leads").select("id")
+      .eq("email", cleanedEmail).eq("whatsapp", cleanedWhatsapp).eq("source", cleanedSource).limit(1);
+    if (igual?.length) return jsonResponse({ success: true }, 200);
+
     const { error } = await supabase.from("leads").insert({
       name: cleanedName,
       email: cleanedEmail,
-      whatsapp: cleanedWhatsapp || null,
+      whatsapp: cleanedWhatsapp,
       source: cleanedSource,
     });
 
